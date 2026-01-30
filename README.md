@@ -37,4 +37,4 @@
 - 📊 Админ-панель
 
 ---
-*Beer Syndicate Guild © 2025*
+*Beer Syndicate Guild © 2025-2026*
