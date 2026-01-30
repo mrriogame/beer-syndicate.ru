@@ -37,8 +37,8 @@ class WallController extends Controller
             // Пытаемся списать 10л пива
             $stmt = $db->prepare('
                 UPDATE users
-                SET beer_litres = beer_litres - 10
-                WHERE id = ? AND beer_litres >= 10
+                SET beer_liters = beer_liters - 10
+                WHERE id = ? AND beer_liters >= 10
             ');
             $stmt->execute([$userId]);
 
@@ -180,7 +180,7 @@ class WallController extends Controller
             // +2л автору
             $stmt = $db->prepare('
                 UPDATE users
-                SET beer_litres = beer_litres + 2
+                SET beer_liters = beer_liters + 2
                 WHERE id = ?
             ');
             $stmt->execute([$authorId]);

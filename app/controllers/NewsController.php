@@ -345,7 +345,7 @@ class NewsController extends Controller
         $stmt->execute([
             'nid' => $news['id'],
             'uid' => $currentUser['id'],
-            'content' => htmlspecialchars($content, ENT_QUOTES, 'UTF-8'),
+            'content' => $content,
         ]);
         
         header('Location: /news/' . $slug . '#comments');
