@@ -1,0 +1,744 @@
+/**
+ * GAME.CSS - Стили для мини-игры "Тамагочи RPG"
+ * Версия: 0.1.2
+ * 
+ * Этот файл содержит ВСЕ стили игры.
+ * Не конфликтует с основным сайтом!
+ */
+
+/* ===== ОБЩИЕ СТИЛИ ===== */
+.game-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+}
+
+.game-page * {
+    box-sizing: border-box;
+}
+
+/* Версия игры */
+.game-version {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.3);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+/* ===== СОЗДАНИЕ ПЕРСОНАЖА ===== */
+.game-page.create-character {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-create-container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.game-create-container h1 {
+    text-align: center;
+    color: #667eea;
+    margin: 0 0 10px 0;
+    font-size: 32px;
+}
+
+.game-subtitle {
+    text-align: center;
+    color: #666;
+    margin: 0 0 30px 0;
+}
+
+.game-form-section {
+    margin-bottom: 30px;
+}
+
+.game-section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.game-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.game-option-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.game-option-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.game-option-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    transition: all 0.3s;
+    background: #f9f9f9;
+}
+
+.game-option-card input[type="radio"]:checked + .game-option-label {
+    border-color: #667eea;
+    background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+    transform: scale(1.05);
+}
+
+.game-option-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.game-option-name {
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    margin: 0;
+}
+
+.game-option-description {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    margin: 5px 0 0 0;
+}
+
+.game-submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.game-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* ===== ДОМ ===== */
+.game-page.home {
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+}
+
+/* ===== ПОДЗЕМЕЛЬЕ ===== */
+.game-page.dungeon {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+.game-page.dungeon .game-nav {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.game-page.dungeon .game-nav a {
+    color: white;
+}
+
+.game-page.dungeon .game-nav a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.game-page.dungeon .game-nav a.active {
+    background: rgba(255,255,255,0.3);
+}
+
+.game-page.dungeon .game-character-panel,
+.game-page.dungeon .game-dungeon-area,
+.game-page.dungeon .game-logs-panel {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+.game-page.dungeon .game-stat-box {
+    background: rgba(255,255,255,0.05);
+}
+
+.game-page.dungeon .game-stat-bar {
+    background: rgba(0,0,0,0.3);
+}
+
+.game-page.dungeon .game-stat-label {
+    opacity: 0.7;
+}
+
+.game-page.dungeon .game-log-item {
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid #e74c3c;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+/* ===== МАГАЗИН ===== */
+.game-page.shop {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.game-gold-display {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.game-gold-amount {
+    font-size: 32px;
+    font-weight: 700;
+    color: #f5576c;
+    margin: 0;
+}
+
+.game-shop-section {
+    margin-bottom: 30px;
+}
+
+.game-shop-section-title {
+    background: white;
+    border-radius: 15px 15px 0 0;
+    padding: 15px 20px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.game-items-grid {
+    background: white;
+    border-radius: 0 0 15px 15px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.game-shop-item {
+    background: linear-gradient(135deg, #f9f9f9, #ffffff);
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.game-shop-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-color: #667eea;
+}
+
+.game-shop-item .game-item-icon {
+    font-size: 64px;
+    margin-bottom: 15px;
+}
+
+.game-shop-item .game-item-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: #333;
+    margin: 0 0 8px 0;
+}
+
+.game-shop-item .game-item-description {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 15px 0;
+    min-height: 40px;
+}
+
+.game-item-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f5576c;
+    margin: 0 0 15px 0;
+}
+
+.game-buy-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.game-buy-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+}
+
+.game-buy-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.game-nav {
+    background: white;
+    border-radius: 15px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.game-nav a {
+    text-decoration: none;
+    color: #667eea;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.game-nav a:hover {
+    background: #667eea;
+    color: white;
+}
+
+.game-nav a.active {
+    background: #667eea;
+    color: white;
+}
+
+/* ===== КОНТЕЙНЕР ===== */
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== ПАНЕЛЬ ПЕРСОНАЖА ===== */
+.game-character-panel {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.game-char-header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.game-char-avatar {
+    font-size: 64px;
+}
+
+.game-char-info {
+    flex: 1;
+}
+
+.game-char-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #667eea;
+    margin: 0 0 5px 0;
+}
+
+.game-char-details {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+}
+
+.game-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.game-stat-box {
+    background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.game-stat-label {
+    font-size: 12px;
+    color: #666;
+    margin: 0 0 5px 0;
+}
+
+.game-stat-bar {
+    background: #e0e0e0;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.game-stat-fill {
+    height: 100%;
+    transition: width 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+}
+
+.game-stat-fill.hunger {
+    background: linear-gradient(90deg, #f093fb, #f5576c);
+}
+
+.game-stat-fill.fatigue {
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+}
+
+.game-stat-fill.health {
+    background: linear-gradient(90deg, #43e97b, #38f9d7);
+}
+
+/* ===== КОНТЕНТ ===== */
+.game-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.game-panel {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.game-panel-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===== КОМНАТА ===== */
+.game-room {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    border-radius: 15px;
+    padding: 30px;
+    min-height: 300px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-furniture-item {
+    font-size: 48px;
+    transition: transform 0.3s;
+    cursor: move;
+}
+
+.game-furniture-item:hover {
+    transform: scale(1.2);
+}
+
+.game-empty-room {
+    text-align: center;
+    color: #666;
+    width: 100%;
+}
+
+.game-empty-room p {
+    margin: 5px 0;
+}
+
+/* ===== ИНВЕНТАРЬ ===== */
+.game-inventory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-inventory-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.game-inventory-item:hover {
+    background: #f0f0f0;
+    transform: translateX(5px);
+}
+
+.game-item-icon {
+    font-size: 32px;
+}
+
+.game-item-info {
+    flex: 1;
+}
+
+.game-item-name {
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.game-item-quantity {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+/* ===== КНОПКИ ===== */
+.game-action-btn {
+    padding: 8px 16px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.game-action-btn:hover {
+    background: #764ba2;
+    transform: scale(1.05);
+}
+
+.game-action-btn.sleep-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 15px 30px;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ===== ПОДЗЕМЕЛЬЕ ===== */
+.game-dungeon-area {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+}
+
+.game-dungeon-icon {
+    font-size: 120px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.game-dungeon-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+}
+
+.game-dungeon-description {
+    opacity: 0.8;
+    margin: 0 0 30px 0;
+}
+
+.game-farm-btn {
+    padding: 20px 50px;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(231,76,60,0.4);
+}
+
+.game-farm-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(231,76,60,0.6);
+}
+
+.game-warning-box {
+    background: rgba(255,193,7,0.2);
+    border: 2px solid #ffc107;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    color: #fff;
+}
+
+/* ===== ЛОГИ ===== */
+.game-logs-panel {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.game-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.game-log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.game-log-mob {
+    font-weight: 700;
+    font-size: 16px;
+    margin: 0;
+}
+
+.game-log-time {
+    font-size: 12px;
+    opacity: 0.6;
+    margin: 0;
+}
+
+.game-log-rewards {
+    font-size: 14px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.game-reward-item {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+/* ===== ФЛЕШ СООБЩЕНИЯ ===== */
+.game-flash {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.game-flash-success {
+    background: #d4edda;
+    color: #155724;
+    border: 2px solid #28a745;
+}
+
+.game-flash-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 2px solid #dc3545;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+    .game-content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-char-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .game-create-container {
+        padding: 20px;
+    }
+    
+    .game-create-container h1 {
+        font-size: 24px;
+    }
+    
+    .game-options-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-dungeon-icon {
+        font-size: 80px;
+    }
+    
+    .game-dungeon-title {
+        font-size: 24px;
+    }
+    
+    .game-items-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-page {
+        padding: 10px;
+    }
+    
+    .game-nav {
+        gap: 10px;
+    }
+    
+    .game-nav a {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,671 @@
+/* =========================================================
+   ROULETTE EVENT — FULLSCREEN + ISOLATION (NO SCALE)
+   ========================================================= */
+
+/* базовый сброс на время рулетки */
+html, body { height: 100%; }
+body.roulette-active{
+  margin: 0 !important;
+  background: #070A12 !important;
+  overflow: hidden; /* скролл будет внутри .evt-stage */
+}
+
+/* прячем хедер/футер/баннеры основного сайта */
+body.roulette-active .site-header,
+body.roulette-active .site-footer,
+body.roulette-active .side-banners{
+  display: none !important;
+}
+
+/* убираем “сетку контейнера” основного сайта */
+body.roulette-active .page-body.container{
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  display: block !important;
+}
+body.roulette-active main.content{
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* =========================================================
+   EVT ROOT (фон)
+   ========================================================= */
+
+body.roulette-active .evt{
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 9999;
+
+  background:
+    radial-gradient(900px 420px at 20% 10%, rgba(255,215,0,.10), transparent 60%),
+    radial-gradient(900px 420px at 85% 20%, rgba(120,190,255,.10), transparent 60%),
+    radial-gradient(1400px 900px at 50% 120%, rgba(255,80,80,.10), transparent 60%),
+    linear-gradient(180deg, #070A12 0%, #070A12 30%, #060817 100%);
+}
+
+/* типографика и box-sizing только в зоне рулетки */
+body.roulette-active .evt,
+body.roulette-active .evt *{
+  box-sizing: border-box;
+  font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #fff;
+}
+
+/* снежный “звёздный” слой */
+body.roulette-active .evt::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  pointer-events:none;
+  opacity:.65;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 120px 80px, rgba(255,255,255,.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 200px 120px, rgba(255,255,255,.40) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 280px 40px, rgba(255,255,255,.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 340px 140px, rgba(255,255,255,.30) 50%, transparent 51%);
+  background-repeat: repeat;
+  background-size: 380px 180px;
+  animation: evtSnowBg 10s linear infinite;
+}
+@keyframes evtSnowBg{
+  from{ transform: translateY(-40px); }
+  to  { transform: translateY(40px); }
+}
+
+/* =========================================================
+   ROULETTE ADMIN PANEL (scoped: .ra-*)
+   В админке мы НЕ используем roulette-active, поэтому все стили
+   должны работать без него.
+   ========================================================= */
+
+.ra-wrap,
+.ra-wrap *{
+  box-sizing: border-box;
+  font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.ra-wrap{
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 18px;
+  color: #fff;
+}
+
+/* мягкий фон только для админки */
+.ra-wrap::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 420px at 20% 10%, rgba(255,215,0,.10), transparent 60%),
+    radial-gradient(900px 420px at 85% 20%, rgba(120,190,255,.10), transparent 60%),
+    radial-gradient(1400px 900px at 50% 120%, rgba(255,80,80,.10), transparent 60%),
+    linear-gradient(180deg, #070A12 0%, #070A12 30%, #060817 100%);
+}
+
+.ra-row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.ra-grid{ display:grid; grid-template-columns: 1fr; gap:12px; }
+
+.ra-h1{ margin:0; font-weight: 900; letter-spacing:.3px; }
+.ra-muted{ opacity:.8; }
+.ra-help{ margin-top: 8px; font-size: 13px; opacity: .9; }
+
+.ra-section{
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(15,18,28,.62), rgba(10,12,18,.28));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.ra-section h2{ margin:0 0 10px 0; font-size: 18px; font-weight: 900; }
+
+.ra-in{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.08);
+  color:#fff;
+  outline: none;
+}
+.ra-in::placeholder{ color: rgba(255,255,255,.55); }
+.ra-in:focus{ border-color: rgba(255,215,0,.45); box-shadow: 0 0 0 3px rgba(255,215,0,.12); }
+select.ra-in{ appearance: none; }
+
+.ra-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.10);
+  color:#fff;
+  font-weight: 900;
+  cursor:pointer;
+  text-decoration:none;
+  box-shadow: 0 10px 22px rgba(0,0,0,.20);
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.ra-btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.14); }
+.ra-btn.primary{ background: linear-gradient(135deg, rgba(255,215,0,.22), rgba(255,70,70,.16)); }
+.ra-btn.danger{ background: rgba(255,70,70,.16); border-color: rgba(255,70,70,.30); }
+
+.ra-pill{
+  display:inline-flex;
+  align-items:center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  font-weight: 900;
+  font-size: 12px;
+}
+.ra-pill.green{ background: rgba(70,255,170,.12); border-color: rgba(70,255,170,.25); }
+.ra-pill.red{ background: rgba(255,70,70,.12); border-color: rgba(255,70,70,.25); }
+
+.ra-table{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+}
+.ra-table th,
+.ra-table td{
+  padding: 12px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.ra-table thead th{
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  opacity: .85;
+  background: rgba(255,255,255,.06);
+}
+.ra-table tbody tr:hover td{ background: rgba(255,255,255,.03); }
+.ra-table tbody tr:last-child td{ border-bottom: none; }
+
+@media (max-width: 900px){
+  .ra-wrap{ margin: 12px auto; padding: 12px; }
+  .ra-section{ padding: 12px; border-radius: 16px; }
+  .ra-table{ display:block; overflow:auto; }
+}
+
+/* canvas со снегом */
+body.roulette-active .evt-canvas{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+}
+
+/* =========================================================
+   STAGE (центрирование + СКРОЛЛ ВНУТРИ)
+   ========================================================= */
+
+body.roulette-active .evt-stage{
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 18px;
+  overflow: auto;              /* <- вот тут скролл */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* основной контейнер контента */
+body.roulette-active .evt-ui{
+  width: 1100px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  /* “карточность” общего блока, чтобы не было ощущения что всё летает */
+  padding: 14px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(15,18,28,.42), rgba(10,12,18,.18));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 22px 60px rgba(0,0,0,.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* на очень узких — уменьшаем внутренние отступы */
+@media (max-width: 640px){
+  body.roulette-active .evt-stage{ padding: 12px; }
+  body.roulette-active .evt-ui{ padding: 12px; border-radius: 18px; }
+}
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+body.roulette-active .evt-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  padding: 10px 8px 0;
+}
+
+body.roulette-active .evt-brand{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+body.roulette-active .evt-brand .t{
+  font-weight: 900;
+  letter-spacing: .4px;
+  font-size: 18px;
+}
+body.roulette-active .evt-brand .s{
+  opacity:.8;
+  font-weight:700;
+  font-size:13px;
+}
+
+body.roulette-active .evt-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-end;
+}
+
+body.roulette-active .evt-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.10);
+  color:#fff;
+  font-weight:900;
+  cursor:pointer;
+  text-decoration:none;
+  box-shadow:0 10px 22px rgba(0,0,0,.20);
+  transition:transform .12s ease, background .12s ease;
+  user-select:none;
+}
+body.roulette-active .evt-btn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.14);
+}
+body.roulette-active .evt-btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+}
+body.roulette-active .evt-btn.primary{
+  background: linear-gradient(135deg, rgba(255,215,0,.22), rgba(255,70,70,.16));
+}
+body.roulette-active .evt-btn.admin{
+  background: rgba(120,190,255,.14);
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+body.roulette-active .evt-wrap{
+  padding: 0 8px 8px;
+}
+
+/* HERO */
+body.roulette-active .evt-hero{
+  border-radius:22px;
+  overflow:hidden;
+  padding: 18px 18px 16px;
+
+  background: linear-gradient(135deg, rgba(15,18,28,.72), rgba(10,12,18,.45));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow:
+    0 18px 50px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+body.roulette-active .evt-hero h1{
+  margin: 4px 0 8px;
+  font-size: 34px;
+  letter-spacing: .2px;
+  text-align: center;
+  text-shadow: 0 10px 30px rgba(0,0,0,.55);
+}
+body.roulette-active .evt-hero p{
+  margin: 0;
+  opacity: .86;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (max-width: 980px){
+  body.roulette-active .evt-hero h1{ font-size: 28px; }
+}
+
+/* BADGES */
+body.roulette-active .evt-badges{
+  margin-top: 14px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content: center;
+}
+
+body.roulette-active .badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.14);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: .2px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+body.roulette-active .badge.state{
+  padding: 10px 16px;
+  font-size: 13.5px;
+}
+body.roulette-active .badge.green{
+  background: rgba(0,255,153,.12);
+  border-color: rgba(0,255,153,.24);
+}
+body.roulette-active .badge.red{
+  background: rgba(255,60,60,.14);
+  border-color: rgba(255,60,60,.28);
+}
+body.roulette-active .badge.blue{
+  background: rgba(120,190,255,.12);
+  border-color: rgba(120,190,255,.22);
+}
+
+/* GRID */
+body.roulette-active .evt-grid{
+  display:grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 980px){
+  body.roulette-active .evt-grid{ grid-template-columns: 1fr; }
+}
+
+/* CARD */
+body.roulette-active .card{
+  border-radius:22px;
+  padding:16px;
+
+  background: linear-gradient(135deg, rgba(15,18,28,.62), rgba(10,12,18,.38));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow:
+    0 18px 50px rgba(0,0,0,.40),
+    inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+body.roulette-active .card h2{
+  margin:0 0 10px;
+  font-size: 18px;
+}
+body.roulette-active .muted{ opacity: .78; }
+body.roulette-active .mini{ font-size: 12px; opacity: .75; }
+body.roulette-active .divider{ height:1px; background: rgba(255,255,255,.10); margin: 12px 0; }
+
+/* =========================================================
+   REEL
+   ========================================================= */
+
+body.roulette-active .reelWrap{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);
+  background:
+    radial-gradient(900px 250px at 50% 50%, rgba(255,255,255,.10), rgba(0,0,0,.35)),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.20));
+  padding: 18px 14px;
+}
+
+body.roulette-active .reelViewport{
+  position:relative;
+  overflow:hidden;
+  border-radius:14px;
+  height:140px;
+  background: rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.10);
+}
+
+body.roulette-active .reelTrack{
+  position:absolute;
+  left:0;
+  top:0;
+  height:100%;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px;
+  will-change: transform;
+  transform: translate3d(0,0,0);
+}
+
+body.roulette-active .reelItem{
+  width:150px;
+  min-width:150px;
+  height:110px;
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 10px 18px rgba(0,0,0,.18);
+}
+
+body.roulette-active .reelItem img{
+  width:54px;
+  height:54px;
+  object-fit:cover;
+  border-radius:12px;
+  background: rgba(255,255,255,.08);
+}
+
+body.roulette-active .reelItem .name{
+  font-weight:900;
+  font-size:13px;
+  text-align:center;
+  line-height:1.1;
+  padding:0 10px;
+  max-height:30px;
+  overflow:hidden;
+}
+
+body.roulette-active .marker{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+body.roulette-active .marker::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  transform: translateX(-50%);
+  width:0;height:0;
+  border-left:16px solid transparent;
+  border-right:16px solid transparent;
+  border-top:26px solid rgba(255,255,255,.92);
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.35));
+}
+body.roulette-active .marker::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  transform: translateX(-50%);
+  width:4px;
+  height:100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.18), rgba(255,255,255,0));
+  opacity:.8;
+}
+
+/* =========================================================
+   RESULTS + WINS
+   ========================================================= */
+
+body.roulette-active .resultBox{
+  margin-top:12px;
+  padding:12px;
+  border-radius:16px;
+  background: rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.10);
+}
+body.roulette-active .resultTitle{
+  font-weight: 1000;
+  font-size: 16px;
+}
+
+body.roulette-active .wins{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+body.roulette-active .win{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:10px;
+  border-radius:16px;
+  background: rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.10);
+}
+body.roulette-active .win img{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  object-fit:cover;
+  background: rgba(255,255,255,.08);
+}
+body.roulette-active .winTitle{ font-weight:1000; }
+
+/* =========================================================
+   CONFETTI + LIGHTS
+   ========================================================= */
+
+body.roulette-active .confetti{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:6;
+}
+body.roulette-active .confetti i{
+  position:absolute;
+  top:-10px;
+  width:10px;
+  height:16px;
+  opacity:.9;
+  border-radius:2px;
+  transform: translateY(0) rotate(0deg);
+  animation: confFall 1200ms linear forwards;
+}
+@keyframes confFall{
+  to{ transform: translateY(120vh) rotate(520deg); opacity:0; }
+}
+
+body.roulette-active .lights{
+  position:absolute;
+  left:0; right:0; top:0;
+  height:54px;
+  pointer-events:none;
+  opacity:.95;
+  z-index:4;
+}
+body.roulette-active .lights .wire{
+  position:absolute;
+  left:-10px; right:-10px;
+  top:18px;
+  height:3px;
+  border-radius:999px;
+  background: rgba(255,255,255,.16);
+}
+body.roulette-active .bulbs{
+  position:absolute;
+  left:0; right:0;
+  top:10px;
+  display:flex;
+  justify-content: space-evenly;
+  gap:14px;
+  padding:0 10px;
+}
+body.roulette-active .bulb{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  box-shadow:0 0 18px rgba(255,255,255,.22);
+  opacity:.85;
+  animation: blink 1.4s ease-in-out infinite;
+}
+body.roulette-active .bulb:nth-child(2n){ animation-delay:.35s; }
+body.roulette-active .bulb:nth-child(3n){ animation-delay:.7s; }
+@keyframes blink{
+  0%,100%{ filter: brightness(.8); }
+  50%{ filter: brightness(1.4); }
+}
+
+/* =========================================================
+   SCROLLBAR (только внутри рулетки)
+   ========================================================= */
+
+body.roulette-active .evt-stage::-webkit-scrollbar{ width: 10px; }
+body.roulette-active .evt-stage::-webkit-scrollbar-thumb{ background: rgba(255,255,255,.15); border-radius: 8px; }
+body.roulette-active .evt-stage::-webkit-scrollbar-track{ background: rgba(0,0,0,.2); }
+
+/* Сдвиг контента вниз, чтобы гирлянда не перекрывала */
+body.roulette-active .evt-stage{
+  padding-top: 78px; /* было 18px — стало ниже */
+}
+
+/* на мобилках можно чуть меньше */
+@media (max-width: 640px){
+  body.roulette-active .evt-stage{
+    padding-top: 64px;
+  }
+}
+
